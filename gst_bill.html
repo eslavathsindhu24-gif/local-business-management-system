@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GST Billing</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f4f6f9;
+}
+
+.box{
+background:white;
+padding:30px;
+width:300px;
+margin:100px auto;
+box-shadow:0 0 10px gray;
+}
+
+input{
+padding:10px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#4facfe;
+color:white;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>GST Billing</h2>
+
+<input type="number" id="price" placeholder="Product Price">
+
+<input type="number" id="gst" placeholder="GST %">
+
+<br>
+
+<button onclick="calculate()">Generate Bill</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function calculate(){
+
+var price=document.getElementById("price").value
+var gst=document.getElementById("gst").value
+
+var total=(price*gst/100)+Number(price)
+
+document.getElementById("result").innerHTML="Total Amount: "+total
+
+}
+
+</script>
+
+</body>
+</html>

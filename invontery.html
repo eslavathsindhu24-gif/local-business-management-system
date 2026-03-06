@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inventory</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f4f6f9;
+}
+
+input{
+padding:10px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#4facfe;
+color:white;
+border:none;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Inventory Management</h2>
+
+<form method="POST">
+
+<input type="text" name="name" placeholder="Product Name">
+
+<input type="number" name="quantity" placeholder="Quantity">
+
+<input type="number" name="price" placeholder="Price">
+
+<br>
+
+<button type="submit">Add Product</button>
+
+</form>
+
+<h3>Product List</h3>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Quantity</th>
+<th>Price</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+<td>{{product[0]}}</td>
+<td>{{product[1]}}</td>
+<td>{{product[2]}}</td>
+<td>{{product[3]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
